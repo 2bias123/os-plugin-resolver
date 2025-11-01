@@ -29,10 +29,10 @@ class PluginController(
     @PostMapping
     fun addPlugin(
         @RequestBody plugin: PluginRequestDTO
-    ): ResponseEntity<Unit?> {
+    ): ResponseEntity<PluginResponseDTO> {
         val domainPlugin = plugin.toDomain()
         val savedPlugin = addPluginUseCase.addPlugin(domainPlugin)
-        return ResponseEntity.ok(savedPlugin)
+        return ResponseEntity.ok(savedPlugin.toResponseDTO())
     }
 
     @GetMapping

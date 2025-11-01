@@ -14,7 +14,8 @@ class InMemoryPluginRepository: PluginRepository {
 
     override fun findAll(): List<Plugin> = plugins.values.toList()
 
-    override fun save(plugin: Plugin) {
+    override fun save(plugin: Plugin): Plugin {
         plugins[plugin.id] = plugin
+        return plugin
     }
 }
