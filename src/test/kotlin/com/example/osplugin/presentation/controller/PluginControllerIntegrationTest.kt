@@ -36,11 +36,11 @@ class PluginControllerIntegrationTest(
             post("/api/v1/plugins")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestJson)
-        ).andExpect { status().isOk }
+        ).andExpect(status().isOk)
 
         // then - resolve plugin version
-        mockMvc.perform(get("/api/v1/plugins/kotlin-plugin/resolve?os=WINDOWS&arch=X86_64"))
-            .andExpect { status().isOk }
-            .andExpect { jsonPath("$.versions").value("1.0.0") }
+        mockMvc.perform(get("/api/v1/plugins/kotlin-plugin/resolve?os=WINDOWS&arch=ARM"))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.version").value("1.1.0"))
     }
 }

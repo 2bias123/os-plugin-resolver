@@ -8,13 +8,13 @@ import java.util.*
 
 data class PluginRequestDTO(
     val pluginId: String,
-    val pluginName: String,
+    val name: String,
     val versions: Set<PluginVersionRequestDTO>
 ) {
     fun toDomain(): Plugin {
         return Plugin(
             id = pluginId,
-            name = pluginName,
+            name = name,
             versions = versions
                 .map { it.toDomain() }
                 .toSortedSet()
@@ -26,13 +26,13 @@ data class PluginRequestDTO(
 data class PluginVersionRequestDTO(
     val version: String,
     val supportedOS: Set<String>, // simple string list in JSON
-    val supportedArch: Set<String>
+    val supportedArchitecture: Set<String>
 ) {
     fun toDomain(): PluginVersion {
         return PluginVersion(
             version = version,
             supportedOS = supportedOS.map { OS.valueOf(it) }.toSet(),
-            supportedArchitecture = supportedArch.map { Architecture.valueOf(it) }.toSet()
+            supportedArchitecture = supportedArchitecture.map { Architecture.valueOf(it) }.toSet()
         )
     }
 }

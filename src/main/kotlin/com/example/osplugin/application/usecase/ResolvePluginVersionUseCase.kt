@@ -15,6 +15,8 @@ class ResolvePluginVersionUseCase(
     override fun resolveBestMatch(pluginId: String, os: OS, arch: Architecture): PluginVersion? {
         val plugin = pluginRepository.findById(pluginId) ?: return null
 
-        return plugin.versions.firstOrNull { it.supports(os, arch) }
+        return plugin.versions
+            .sorted()
+            .firstOrNull { it.supports(os, arch) }
     }
 }

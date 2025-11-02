@@ -19,6 +19,13 @@ class PluginVersionTest {
     }
 
     @Test
+    fun `supports() should return false when OS is not supported`() {
+        val version = PluginVersion("1.0.0", setOf(OS.WINDOWS,OS.MAC), setOf(Architecture.ARM))
+        assertTrue(version.supports(OS.WINDOWS, Architecture.ARM))
+        assertFalse(version.supports(OS.MAC, Architecture.X86_64))
+    }
+
+    @Test
     fun `compareTo() should order by version descending`() {
         val v1 = PluginVersion("1.0.0", setOf(OS.WINDOWS,OS.MAC), setOf(Architecture.ARM))
         val v2 = PluginVersion("1.1.0", setOf(OS.MAC), setOf(Architecture.ARM, Architecture.X86_64))

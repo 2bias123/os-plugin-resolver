@@ -4,15 +4,17 @@ Content-Type: application/json
 
 {
   "pluginId": "kotlin-plugin",
-  "pluginName": "Kotlin",
+  "name": "Kotlin",
   "versions": [
     {
       "version": "1.1.0",
-      "supportedOS": ["WINDOWS"]
+      "supportedOS": ["MAC"],
+      "supportedArchitecture": ["ARM"]
     },
     {
       "version": "1.0.0",
-      "supportedOS": ["WINDOWS","MAC", "LINUX"]
+      "supportedOS": ["WINDOWS","MAC", "LINUX"],
+      "supportedArchitecture": ["ARM","X86_64"]
     }
   ]
 }
@@ -32,5 +34,5 @@ Accept: application/json
 ###
 
 ### Resolve best match baseon on client OS
-GET http://localhost:8080/api/v1/plugins/kotlin-plugin/resolve?os=MAC
+GET http://localhost:8080/api/v1/plugins/kotlin-plugin/resolve?os=MAC&arch=ARM
 Accept: application/json
