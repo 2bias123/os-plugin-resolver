@@ -1,5 +1,6 @@
 package com.example.osplugin.presentation.dto
 
+import com.example.osplugin.domain.model.Architecture
 import com.example.osplugin.domain.model.OS
 import com.example.osplugin.domain.model.Plugin
 import com.example.osplugin.domain.model.PluginVersion
@@ -24,12 +25,14 @@ data class PluginRequestDTO(
 
 data class PluginVersionRequestDTO(
     val version: String,
-    val supportedOS: Set<String> // simple string list in JSON
+    val supportedOS: Set<String>, // simple string list in JSON
+    val supportedArch: Set<String>
 ) {
     fun toDomain(): PluginVersion {
         return PluginVersion(
             version = version,
-            supportedOS = supportedOS.map { OS.valueOf(it) }.toSet()
+            supportedOS = supportedOS.map { OS.valueOf(it) }.toSet(),
+            supportedArchitecture = supportedArch.map { Architecture.valueOf(it) }.toSet()
         )
     }
 }

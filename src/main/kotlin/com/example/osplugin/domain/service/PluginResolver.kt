@@ -1,5 +1,6 @@
 package com.example.osplugin.domain.service
 
+import com.example.osplugin.domain.model.Architecture
 import com.example.osplugin.domain.model.OS
 import com.example.osplugin.domain.model.PluginVersion
 
@@ -11,5 +12,5 @@ interface PluginResolver {
      * @param os the os the user is running
      * @return the latest compatible [PluginVersion]
      */
-    fun resolveBestMatch(pluginId: String, os: OS): PluginVersion?
+    fun resolveBestMatch(pluginId: String, os: OS, arch: Architecture): PluginVersion?
 }

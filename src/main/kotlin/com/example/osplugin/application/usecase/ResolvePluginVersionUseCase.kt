@@ -1,5 +1,6 @@
 package com.example.osplugin.application.usecase
 
+import com.example.osplugin.domain.model.Architecture
 import com.example.osplugin.domain.model.OS
 import com.example.osplugin.domain.model.PluginVersion
 import com.example.osplugin.domain.repository.PluginRepository
@@ -11,9 +12,9 @@ class ResolvePluginVersionUseCase(
     private val pluginRepository: PluginRepository
 ) : PluginResolver {
 
-    override fun resolveBestMatch(pluginId: String, os: OS): PluginVersion? {
+    override fun resolveBestMatch(pluginId: String, os: OS, arch: Architecture): PluginVersion? {
         val plugin = pluginRepository.findById(pluginId) ?: return null
 
-        return plugin.versions.firstOrNull { it.supports(os) }
+        return plugin.versions.firstOrNull { it.supports(os, arch) }
     }
 }

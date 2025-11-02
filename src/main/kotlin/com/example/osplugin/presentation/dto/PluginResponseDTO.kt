@@ -11,7 +11,8 @@ data class PluginResponseDTO(
 
 data class PluginVersionResponseDTO(
     val version: String,
-    val supportedOS: List<String>
+    val supportedOS: List<String>,
+    val supportedArchitecture: List<String>
 )
 
 fun Plugin.toResponseDTO(): PluginResponseDTO =
@@ -24,5 +25,6 @@ fun Plugin.toResponseDTO(): PluginResponseDTO =
 fun PluginVersion.toResponseDTO(): PluginVersionResponseDTO =
     PluginVersionResponseDTO(
         version = version,
-        supportedOS = supportedOS.map { it.name }
+        supportedOS = supportedOS.map { it.name },
+        supportedArchitecture = supportedArchitecture.map { it.name }
     )

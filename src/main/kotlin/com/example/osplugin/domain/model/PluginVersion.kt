@@ -3,11 +3,12 @@ package com.example.osplugin.domain.model
 // The plugin versions follow this pattern: major.minor.patch = xxx.xxx.xxx
 data class PluginVersion(
     val version: String,
-    val supportedOS: Set<OS> = OS.entries.toSet()
+    val supportedOS: Set<OS> = OS.entries.toSet(),
+    val supportedArchitecture: Set<Architecture> = Architecture.entries.toSet()
 ): Comparable<PluginVersion> {
 
-    fun supports(os: OS): Boolean {
-        return os in supportedOS
+    fun supports(os: OS, arch: Architecture): Boolean {
+        return os in supportedOS && arch in supportedArchitecture
     }
 
     override fun compareTo(other: PluginVersion): Int {

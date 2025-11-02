@@ -25,8 +25,8 @@ class PluginControllerIntegrationTest(
             "pluginId": "kotlin-plugin",
             "name": "kotlin",
             "versions": [
-                {"version": "1.0.0", "supportedOS": ["WINDOWS", "MAC", "LINUX"]},
-                {"version": "1.1.0", "supportedOS": ["WINDOWS"]}
+                {"version": "1.0.0", "supportedOS": ["WINDOWS", "MAC", "LINUX"], "supportedArchitecture": ["X86_64","ARM"]},
+                {"version": "1.1.0", "supportedOS": ["WINDOWS"], "supportedArchitecture": ["ARM"]}
               ]
             }
         """.trimIndent()
@@ -39,7 +39,7 @@ class PluginControllerIntegrationTest(
         ).andExpect { status().isOk }
 
         // then - resolve plugin version
-        mockMvc.perform(get("/api/v1/plugins/kotlin-plugin/resolve?os=WINDOWS"))
+        mockMvc.perform(get("/api/v1/plugins/kotlin-plugin/resolve?os=WINDOWS&arch=X86_64"))
             .andExpect { status().isOk }
             .andExpect { jsonPath("$.versions").value("1.0.0") }
     }

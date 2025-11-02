@@ -4,6 +4,7 @@ import com.example.osplugin.application.usecase.AddPluginUseCase
 import com.example.osplugin.application.usecase.GetAllPluginsUseCase
 import com.example.osplugin.application.usecase.GetPluginByIdUseCase
 import com.example.osplugin.application.usecase.ResolvePluginVersionUseCase
+import com.example.osplugin.domain.model.Architecture
 import com.example.osplugin.domain.model.OS
 import com.example.osplugin.presentation.dto.PluginRequestDTO
 import com.example.osplugin.presentation.dto.PluginResponseDTO
@@ -54,12 +55,16 @@ class PluginController(
     @GetMapping("/{id}/resolve")
     fun resolvePlugin(
         @PathVariable id: String,
-        @RequestParam os: String
+        @RequestParam os: String,
+        @RequestParam arch: String
     ): ResponseEntity<Any> {
         val targetOs = enumValues<OS>().find { it.name.equals(os, ignoreCase = true) }
         ?: return ResponseEntity.notFound().build()
 
-        val version = resolvePluginVersionUseCase.resolveBestMatch(id, targetOs)
+        val targetArch = enumValues<Architecture>().find { it.name.equals(arch, ignoreCase = true) }
+            ?: return ResponseEntity.notFound().build()
+
+        val version = resolvePluginVersionUseCase.resolveBestMatch(id, targetOs, targetArch)
             ?: return ResponseEntity.notFound().build()
 
         return ResponseEntity.ok(version.toResponseDTO())
