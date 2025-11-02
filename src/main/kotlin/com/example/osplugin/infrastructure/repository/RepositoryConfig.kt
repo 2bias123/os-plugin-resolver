@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration
 @Configuration
 class RepositoryConfig {
 
+    // Loads an in memory DB in the form of a hashmap
     @Bean
     fun pluginRepository(): InMemoryPluginRepository =
         InMemoryPluginRepository().apply {

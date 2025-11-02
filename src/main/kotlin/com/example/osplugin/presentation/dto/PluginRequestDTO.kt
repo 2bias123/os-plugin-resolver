@@ -4,7 +4,6 @@ import com.example.osplugin.domain.model.Architecture
 import com.example.osplugin.domain.model.OS
 import com.example.osplugin.domain.model.Plugin
 import com.example.osplugin.domain.model.PluginVersion
-import java.util.*
 
 data class PluginRequestDTO(
     val pluginId: String,
